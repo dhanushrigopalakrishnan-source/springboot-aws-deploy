@@ -14,6 +14,6 @@ public class DemoApplication {
 
     @GetMapping("/")
     public String home() {
-        return "Hello from Spring Boot on AWS! (v2 via Jenkins)";
+        return "Hello from Spring Boot on AWS! (v3 auto-deployed)";
     }
 }
