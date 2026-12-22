@@ -6,6 +6,8 @@ pipeline {
     }
 
     environment {
+        JAVA_HOME  = '/usr/lib/jvm/java-17-openjdk-amd64'        // NEW
+        PATH       = "${JAVA_HOME}/bin:${env.PATH}"              // NEW
         AWS_REGION = 'ap-south-1'
         ECR_REPO   = 'springboot-aws-deploy'
         IMAGE_TAG  = "${BUILD_NUMBER}"
@@ -22,6 +24,7 @@ pipeline {
 
         stage('Build and Test') {
             steps {
+                sh 'java -version && javac -version'
                 sh 'chmod +x mvnw'
                 sh './mvnw clean package'
             }
